@@ -1,0 +1,17 @@
+# Obsidian vault and user state
+data.json
+.obsidian/
+*.canvas
+.trash/
+
+# Local configuration and artifacts
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.zip
+.DS_Store
+node_modules/
+work/
+outputs/
