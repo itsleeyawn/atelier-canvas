@@ -384,7 +384,7 @@ class CropModal extends Modal {
     frame.onlostpointercapture = () => frame.onpointermove = null;
     const actions = contentEl.createDiv("modal-button-container");
     const save = async next => {
-      if (!plugin.panes.has(view) || view.canvas?.nodes.get(node.id) !== node) return this.close();
+      if (!plugin.panes.has(view) || view.canvas?.readonly || view.canvas?.nodes.get(node.id) !== node) return this.close();
       const path = view.file.path;
       const entries = plugin.crops[path] ||= {};
       if (next) entries[node.id] = next;
@@ -397,7 +397,12 @@ class CropModal extends Modal {
         }
       }
       if (!Object.keys(entries).length) delete plugin.crops[path];
-      await plugin.persist();
+      try {
+        await plugin.persist();
+      } catch {
+        new Notice("Could not save this crop. Check vault write access and try again.");
+        return;
+      }
       plugin.refresh();
       this.close();
     };
@@ -480,7 +485,7 @@ module.exports = class AtelierCanvas extends Plugin {
       }
     }
     for (const v of views) {
-      if (v.canvas?.wrapperEl && !this.panes.has(v)) this.mount(v);
+      if (v.canvas?.wrapperEl && v.canvas.canvasControlsEl && !this.panes.has(v)) this.mount(v);
     }
     this.refresh();
   }
@@ -493,7 +498,8 @@ module.exports = class AtelierCanvas extends Plugin {
     const c = v.canvas, root = c.wrapperEl;
     const rail=c.canvasControlsEl;
     const bar=rail.createDiv("canvas-control-group mod-raised atelier-rail");
-    rail.insertBefore(bar,c.undoBtnEl?.parentElement || null);
+    const undoGroup=c.undoBtnEl?.parentElement;
+    if (undoGroup?.parentElement===rail) rail.insertBefore(bar,undoGroup);
     const button=(id,icon,text,action)=>{
       const el=bar.createDiv({cls:"canvas-control-item",attr:{role:"button","aria-label":text,"data-tooltip-position":"left"}});
       setIcon(el,icon);
@@ -548,7 +554,7 @@ module.exports = class AtelierCanvas extends Plugin {
       };
       let timer,revision=0;
       const escape=e=>{
-        if (e.key==="Escape" && v===this.app.workspace.activeLeaf?.view) {
+        if (e.key==="Escape" && v===this.app.workspace.activeLeaf?.view && !root.ownerDocument.querySelector(".modal-container")) {
           e.preventDefault(); e.stopPropagation(); close(); layout.focus();
         }
       };
@@ -662,7 +668,8 @@ module.exports = class AtelierCanvas extends Plugin {
       try {
         const colors = await colorsOf(this.app,images);
         if (!colors.length) return new Notice("No opaque colors found.");
-        if (this.panes.get(v)?.canvas!==c || c.readonly || !images.every(n=>c.nodes.get(n.id)===n)) return;
+        if (this.panes.get(v)?.canvas!==c || c.readonly || v.containerEl.hasClass("atelier-standard") ||
+            c.selection.size!==images.length || !images.every(n=>c.nodes.get(n.id)===n && c.selection.has(n))) return;
         const x = Math.min(...images.map(n=>n.x));
         let y = Math.max(...images.map(n=>n.y+n.height))+gap;
         const right = x+colors.length*132;

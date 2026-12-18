@@ -1,67 +1,62 @@
 # Atelier Canvas
 
-Arrange, crop and present image moodboards in existing Obsidian Canvas files. Requires Obsidian 1.15.1 or later on desktop.
+Make moodboards in Obsidian Canvas. Arrange references by color, crop without changing the originals, and turn a photograph into a palette of editable cards. Keep using your existing `.canvas` files.
 
-## Install or update
+**[Download the public beta](https://github.com/itsleeyawn/atelier-canvas/releases/tag/2.1.2)** · Desktop only · Obsidian 1.15.1 or later
 
-1. Create `.obsidian/plugins/atelier-canvas/` in your vault. Copy the three plugin files from this repository into that folder. The folder should directly contain `main.js`, `manifest.json`, and `styles.css`.
-2. For an upgrade, disable Atelier first and replace only those three files. Keep `data.json` for saved crops and arrangements.
-3. Restart Obsidian and enable **Atelier Canvas** in **Settings → Community plugins**.
+![A light Obsidian canvas with five Hiroshige prints arranged around a cat looking across the Asakusa rice fields](images/overview.png)
 
-## Canvas controls
+## Install
 
-Hover the right edge or select images to reveal the controls. The four Atelier icons sit between zoom and undo. In **Settings → Hotkeys**, search for Atelier Canvas to assign your own shortcuts.
+1. Download [atelier-canvas.zip](https://github.com/itsleeyawn/atelier-canvas/releases/download/2.1.2/atelier-canvas.zip) and unzip it.
+2. Place the `atelier-canvas` folder inside your vault’s `.obsidian/plugins/` folder. It should directly contain `main.js`, `manifest.json` and `styles.css`.
+3. Restart Obsidian and enable **Atelier Canvas** under **Settings → Community plugins**.
 
-- **Arrange images** opens an inspector beside the rail for two or more image cards. Drag its header to reposition it. Press Escape to close it.
-- **Crop image** opens for a single selected image. You can also double-click an image. Zoom and drag to frame it, then choose Apply. Reset crop restores the original framing.
-- **Extract palette** creates up to five swatches below one or more selected images.
-- **Present** fits the board and hides controls. Press Escape to return.
+Upgrading? Disable Atelier first and replace only the three plugin files. Keep `data.json` for your saved crops and layouts.
 
-Right-click selected images to access the applicable editing tools. For an unmodified pane run **Atelier Canvas: Toggle moodboard styling in this pane**.
+## Arrange a board
 
-## Live arrangements
+Select two or more image cards and click the grid icon on the right. Try **Sort → Brightness** and **Layout → Masonry** with two columns. The inspector updates the board as you edit.
 
-Select only image cards. Opening the inspector leaves them in place. Changing the settings moves them automatically. Use ⌘Z on Mac or Ctrl+Z on Windows to undo a layout change. Escape closes the inspector and keeps completed edits.
+![The dark Canvas inspector arranging four landscape prints by brightness in two masonry columns](images/arrange.png)
 
-1. **Group** is optional. Choose **+ Add** for each grouping. Drag handles to change priority, or focus a handle and use the arrow keys. Each lower group works within its parent.
-2. **Sort** sets the order within each group. Use the arrow to reverse it.
-3. **Layout** places the ordered cards. Choose Grid for aligned rows, Masonry for shortest-column placement, or Color Map for hue columns. An explicit sort overrides vertical brightness order on Color Map. Editing other controls first defaults to Grid.
-4. Adjust **Columns** and **Gap** with the steppers or type a value and press Enter.
+| Control | What it does |
+| --- | --- |
+| **Group** | Separate images by palette, temperature, orientation, texture and more. Drag groups into priority order. Each rule works within the group above it. |
+| **Sort** | Order each group by hue, brightness, saturation or temperature. Use the arrow to reverse the order. |
+| **Layout** | Choose aligned rows with Grid, fill the shortest column with Masonry, or place hues side by side with Color Map. |
+| **Columns and Gap** | Adjust the number of columns and the space between cards. |
 
-Layouts begin at the selection’s upper left. Cards share an average width and keep their proportions. Allow space around the selection. Other cards stay put.
+Only the selected cards move. Leave room around them for the new layout. Press **Esc** to close the inspector or use **Undo** to restore card positions.
 
-Reselect the same cards in any order to restore their settings. If you include an entire saved arrangement plus new cards, the inspector inherits its settings. Click **Rearrange** to use them unchanged, or edit a setting to arrange immediately. If the selection contains multiple complete arrangements, the largest supplies the settings.
+### Add more references
 
-A new arrangement permanently replaces every saved arrangement it overlaps on that board. Rearranging 5 of 17 cards removes the old 17-card arrangement and leaves the other 12 where they are. Opening the inspector alone changes nothing. Undo restores positions only. It does not restore discarded arrangements. Older stacks are shown as groups first, with the first sort and first layout. Editing replaces that selection’s old stack. Opening alone does not rewrite it.
+Reselect an entire arrangement with your new images and click **Rearrange** to reuse its settings. If several complete arrangements are selected, the largest supplies the settings.
 
-## Choosing a rule
+**An arrangement replaces any saved arrangements it overlaps.** If you rearrange five of seventeen cards, the other twelve stay in place and the original seventeen-card arrangement is forgotten. Undo restores positions only. Opening the inspector alone changes nothing.
 
-**Group by** separates similar images with extra space. Palette compares multiple common colors. Color Clusters uses the overall color impression. Temperature, Brightness, Saturation and Contrast each use three bands. Orientation uses portrait, square and landscape. Aspect Ratio groups by the closest common frame shape. Both use the original image dimensions. Visual Density estimates how many strong edges are present. Texture estimates fine detail. These are approximate, especially for grainy images and subtle colors.
+## Work with images
 
-**Sort by** orders images along a spectrum, dark to light, muted to vivid or cool to warm.
+- **Crop** — Double-click an image, zoom and drag, then choose **Apply**. Use **Reset crop** to restore the original framing.
+- **Extract palette** — Select one or more images and click the palette icon. Atelier adds up to five native color cards with hex values. Analysis uses the full image, including areas outside a crop.
+- **Present** — Click the play icon to fit the board and hide the controls. Press **Esc** to restore the previous view.
 
-**Layout** offers Grid, Masonry and Color Map. Try Palette → Brightness → Grid. The arrangement runs locally and analyzes the full source images even if you applied crops.
+Hover near the right edge to reveal the controls. You can also right-click image cards or search for Atelier Canvas in the command palette. Assign shortcuts under **Settings → Hotkeys**.
 
-## Color layouts
+## Files and privacy
 
-Choose a layout in **Arrange** each time you want to move selected images. No automatic sorting happens when a board opens.
+Atelier analyzes images locally. It has no telemetry or external API calls. It works with local PNG, JPEG, WebP, GIF, AVIF, BMP and SVG image cards that Obsidian can decode.
 
-- **Hue** orders images from red through violet across rows, followed by neutral images.
-- **Color Clusters** groups similar colors and lightness together with extra space between groups.
-- **Color Map** places hues in columns, with light images higher and dark ones lower within each column. Neutrals share the rightmost column. Use more columns for finer hue separation.
+Obsidian saves card positions and palette cards in the board. Atelier stores crop settings, arrangement rules, vault-relative board paths, card IDs and panel position in `.obsidian/plugins/atelier-canvas/data.json`. Your sync settings may copy that file to other devices. Keep it out of public repositories and bug reports. Sharing the board alone leaves original image framing intact.
 
-Atelier analyzes full local images, including areas outside a crop. It gives vivid colors extra weight when estimating hue. Multicolored images may sort differently than expected. Increasing spacing or columns may move cards beyond the current viewport. Use Zoom to fit to see the complete result.
+## Beta notes
 
-Palette extraction samples the full source images locally. Colors are approximate. Each swatch is a native text card with a matching custom color and an inline code label. The colored border and hex value remain available without Atelier. Editing the hex text alone does not change the card color.
+Tested on macOS. Windows and Linux are unverified. Atelier uses internal Canvas controls that may change with Obsidian updates. Run **Toggle moodboard styling in this pane** for the standard view, or disable the plugin if an update breaks the controls.
 
-## Privacy
+[Report an issue](https://github.com/itsleeyawn/atelier-canvas/issues) with your Obsidian version, operating system and steps to reproduce. Please remove private notes and file paths from screenshots.
 
-Atelier analyzes images locally. It has no telemetry or external API calls. Obsidian stores vault-relative board paths, card IDs, crops, arrangements and panel position in the plugin’s local `data.json`. Your sync settings may copy that file to other devices. Keep it out of public repositories and bug reports. Share only the three plugin files when distributing the plugin.
+## Credits and license
 
-## Files and compatibility
+The screenshots show nineteenth-century woodblock prints by Utagawa Hiroshige from the Art Institute of Chicago’s public-domain collection. [Asakusa Rice Fields](https://www.artic.edu/artworks/13192), [Yoshiwara](https://www.artic.edu/artworks/18290), [Shirasuka](https://www.artic.edu/artworks/18307), [Kuwana](https://www.artic.edu/artworks/18329) and [Miya](https://www.artic.edu/artworks/18327).
 
-- No conversion is required. Layout changes and new palette cards are saved by Obsidian in the existing board. Obsidian can normalize JSON formatting on save.
-- Crop settings are stored by board path and card ID in `.obsidian/plugins/atelier-canvas/data.json`. Back up or sync this file for crops on another desktop. Sharing the board alone shows the full images. Use **Reset crop** instead of Undo. Source files stay intact.
-- Image actions work on local PNG, JPEG, GIF, WebP, AVIF, BMP and SVG file cards that Obsidian can decode. Embedded web pages and pictures inside Markdown notes are outside the selection tools.
-- Presentation fits the board, temporarily locks it and restores its prior lock and viewport on exit. If fullscreen is unavailable it presents in the pane.
-- Tested on macOS in a separate Obsidian vault. This version uses internal Canvas methods and CSS selectors that may change with Obsidian releases. If controls disappear after an update, disable Atelier to return to native Canvas.
+Atelier Canvas is released under the [MIT License](LICENSE).

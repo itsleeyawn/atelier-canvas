@@ -1,7 +1,7 @@
 {
   "id": "atelier-canvas",
   "name": "Atelier Canvas",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "minAppVersion": "1.15.1",
   "description": "Crop, arrange, sample colors and present moodboards in native Canvas.",
   "author": "Atelier",
